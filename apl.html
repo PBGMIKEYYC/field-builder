@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>APL Field Builder</title>
-<meta name="claude:search" content="Paintball field layout builder for the Alberta Paintball League's two fields: APL - BCP 100 × 180 and APL - NXL 120 × 150. Switch fields with the tabs, drag NXL bunkers onto a turf grid with mirroring, measuring, a 3D view and export images. A field planner, layout designer or bunker map tool.">
-<script>try{var f=(location.hash||"").slice(1).toLowerCase();if(!/^(apl|nxl)$/.test(f))f=localStorage.getItem("aplBuilder.field")||"apl";document.documentElement.dataset.f=/^(apl|nxl)$/.test(f)?f:"apl";}catch(e){document.documentElement.dataset.f="apl";}</script>
+<title>Field Builder · PAG and APL</title>
+<meta name="claude:search" content="One paintball field layout builder for four fields: THE ZONE 100 × 50 arena, PAG 80 × 150, APL - BCP 100 × 180 and APL - NXL 120 × 150. Pick a field, drag bunkers and walls onto a turf grid with mirroring, measuring, a pull list and inventory, view it in 3D and export presentation images. A layout planner and bunker map editor.">
+<script>try{var f=(location.hash||"").slice(1).toLowerCase();document.documentElement.dataset.f=/^(pag|apl|nxl)$/.test(f)?f:"apl";}catch(e){document.documentElement.dataset.f="apl";}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -237,6 +237,7 @@ input[type=color]{width:42px;height:28px;padding:0;border:1px solid var(--line);
   <div class="tools">
     <div class="seg" id="fieldSeg" role="group" aria-label="Which field">
       <span class="seglabel">Builder</span>
+      <button data-fid="pag" title="Paintball Action Games · 80 × 150 ft">PAG</button>
       <button data-fid="apl" title="APL - BCP · 100 × 180 ft, bunkers between the 10 ft lines">APL - BCP</button>
       <button data-fid="nxl" title="APL - NXL · 120 × 150 ft">APL - NXL</button>
     </div>
@@ -374,9 +375,9 @@ const FIELDS={
     exp:null,
     presets:[{label:'NXL World Cup 2026 (approx.)',name:'NXL World Cup 2026 · 120 × 150 (approx.)',mirror:'line',p:[['largeDorito',22.2,23.0,90],['smallDorito',37.5,17.9,0],['largeDorito',50,12.9,0],['largeDorito',66.7,13.0,0],['tallTemple',52.2,27.9,0],['pin',75,28.2,0],['cylinder',11.9,35.2,0],['giantBrick',75,40.2,90],['cylinder',59.9,48.0,0],['pin',71.8,50.1,0],['tallTemple',32.2,50.1,0],['giantBrick',75,65.1,90],['brick',11.5,60.3,90],['miniWin',41,70.5,90],['giantWing',57.4,72.8,0],['smallTemple',12.1,82.2,0],['pin',75,88.3,0],['smallWing',56.4,91.5,0],['smallTemple',22.3,97.6,0],['brick',38.4,102.9,90],['giantPlus',54,103.1,0],['miniWin',69,101.7,90],['snake',44.3,79.2,50],['snake',52.2,88.3,50],['snake',63.5,94.2,27],['snake',30.4,99.0,0],['snake',40.4,99.0,0],['snake',75,97.8,0],['startBase',1.8,60,90]]}]},
 };
-const FIELD_IDS=['apl','nxl']; // this copy shows only the two APL fields
+const FIELD_IDS=['pag','apl','nxl']; // ZONE has its own page and builder
 const FID=FIELD_IDS.includes(document.documentElement.dataset.f)?document.documentElement.dataset.f:'apl';
-try{localStorage.setItem('aplBuilder.field',FID);}catch(e){}
+try{localStorage.setItem('fieldBuilder.field',FID);}catch(e){}
 const F=FIELDS[FID];
 const L=F.L, W=F.W; // field length (x, base to base) and width (y), feet
 const CX=L/2, CY=W/2, VW=L+12, VH=W+12;
@@ -390,9 +391,9 @@ document.title=F.title;
  document.querySelectorAll('#fieldSeg [data-fid]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fid===FID));}
 // switching field reloads the page on that field's hash (#zone, #pag, #apl)
 $('#fieldSeg').addEventListener('click',e=>{const b=e.target.closest('[data-fid]');if(!b||b.dataset.fid===FID)return;
-  try{localStorage.setItem('aplBuilder.field',b.dataset.fid);}catch(_){}
+  try{localStorage.setItem('fieldBuilder.field',b.dataset.fid);}catch(_){}
   if(location.hash==='#'+b.dataset.fid)location.reload();else location.hash=b.dataset.fid;});
-addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(FIELD_IDS.includes(id)&&id!==FID){try{localStorage.setItem('aplBuilder.field',id);}catch(_){}location.reload();}});
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(FIELD_IDS.includes(id)&&id!==FID){try{localStorage.setItem('fieldBuilder.field',id);}catch(_){}location.reload();}});
 const svg=$('#svg'), fieldG=$('#field');
 const COLORS=[['Blue','#2563eb'],['Red','#dc2626'],['Black','#2b2f2d'],['Yellow','#eab308'],['Orange','#ea580c'],['Purple','#7c3aed'],['Grey','#8b949e']];
 // NXL HDR Tournament Field (Sup'Air ref TS-FW24) · sizes from the Sup'Air 2025 price list, feet (L × W · H)
