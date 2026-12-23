@@ -6,7 +6,7 @@ Paintball field layout builders, embedded on thezoneyyc.com.
 |---|---|---|
 | The Zone | `zone.html` | 100 × 50 ft |
 | PAG | `pag.html` | 80 × 150 ft |
-| APL | `apl.html` | 100 × 180 ft |
+| APL | `apl.html` | APL - BCP 100 × 180 ft, with a switch to APL - NXL 120 × 150 ft |
 
 ## Putting a builder on a Squarespace page
 

@@ -25,6 +25,8 @@
         m.appendChild(document.importNode(n, true));
       });
       var scripts = [];
+      // setup scripts in the page head (e.g. the APL builder picking its field) run first
+      Array.prototype.forEach.call(doc.head.querySelectorAll('script'), function (n) { if (!n.src) scripts.push(n.textContent); });
       Array.prototype.forEach.call(doc.body.childNodes, function (n) {
         if (n.nodeName === 'SCRIPT') scripts.push(n.textContent);
         else m.appendChild(document.importNode(n, true));
